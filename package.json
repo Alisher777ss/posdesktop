@@ -1,0 +1,34 @@
+{
+  "name": "nexora-desktop-app",
+  "version": "1.0.0",
+  "private": true,
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "check": "tsc -p src/electron/tsconfig.json --noEmit",
+    "build": "tsc -p src/electron/tsconfig.json && electron-builder --dir",
+    "build:win": "tsc -p src/electron/tsconfig.json && electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "electron": "^45.2.3",
+    "electron-builder": "^26.18.0",
+    "typescript": "^7.0.2"
+  },
+  "build": {
+    "appId": "com.nexora.pos.desktop",
+    "productName": "NEXORA POS",
+    "files": [
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "cloud-config.json",
+        "to": "cloud-config.json"
+      }
+    ],
+    "win": {
+      "target": "nsis"
+    }
+  }
+}
